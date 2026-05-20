@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Страница {{ page_num }} - {{ title }}</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <!-- Навигация -->
+    <nav class="navbar">
+        <a href="/" class="logo">FlaskApp</a>
+        <div class="nav-links">
+            <a href="/" class="nav-link">Главная</a>
+            {% for i in range(1, 11) %}
+                <a href="/page/{{ i }}" class="nav-link {% if page_num == i %}active{% endif %}">
+                    Page {{ i }}
+                </a>
+            {% endfor %}
+        </div>
+    </nav>
+
+    <div class="container">
+        <div class="page-card">
+            <div class="page-header">
+                <div class="page-icon">{{ icon }}</div>
+                <h1 class="page-title">{{ title }}</h1>
+            </div>
+            
+            <div class="status-bar">
+                <span class="status-indicator"></span>
+                <span class="status-text">Страница {{ page_num }} активна • {{ title }}</span>
+            </div>
+            
+            <div class="page-content">
+                {% if page_num == 3 %}
+                    <!-- Специальный контент для страницы корзины -->
+                    <p>🛒 <strong>Корзина покупок</strong></p>
+                    <p>Поздравляю! Вы попали на страницу корзины. В данный момент она находится в разработке.</p>
+                    <p>Скоро здесь появятся ваши товары!</p>
+                    
+                    <div style="background: #f0f0f0; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <p>Товаров в корзине: <strong>0</strong></p>
+                        <p>Общая сумма: <strong>0 ₽</strong></p>
+                    </div>
+                {% else %}
+                    <!-- Общий контент для других страниц -->
+                    <p>Вы находитесь на странице <strong>{{ title }}</strong> (Роут {{ page_num }})</p>
+                    <p>Это демонстрационная страница для маршрута /page/{{ page_num }}</p>
+                    
+                    <div style="background: #f0f0f0; padding: 1rem; border-radius: 10px; margin-top: 1rem;">
+                        <p>📊 Информация о странице:</p>
+                        <ul style="margin-left: 2rem; margin-top: 0.5rem;">
+                            <li>Название: {{ title }}</li>
+                            <li>Номер роута: {{ page_num }}</li>
+                            <li>URL: /page/{{ page_num }}</li>
+                            <li>Статус: Активна</li>
+                        </ul>
+                    </div>
+                {% endif %}
+                
+                <!-- Кнопка возврата -->
+                <a href="/" class="back-button">← Вернуться на главную</a>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
